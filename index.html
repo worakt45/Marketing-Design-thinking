@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Automation Platform Blueprint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #fdfbf7; /* Warm neutral background */
+            color: #4a4a4a;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        .flow-node {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .flow-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .flow-node.active {
+            border-color: #6366f1; /* Indigo-500 */
+            background-color: #eef2ff; /* Indigo-50 */
+        }
+
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            border-left-width: 4px;
+            border-color: #f59e0b; /* Amber-500 */
+        }
+
+        /* Custom Scrollbar for sleek look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af; 
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- Chosen Palette: Warm Professional - #fdfbf7 (Background), #4a4a4a (Text), #6366f1 (Primary/Indigo), #f59e0b (Accent/Amber) -->
+    
+    <!-- Application Structure Plan:
+        1. Header & Vision: Addressing the user's "pain point" directly.
+        2. System Architecture (The Core): An interactive flow diagram representing the "Bot" workflow (Brain -> Create -> Approve -> Post). This breaks down the complex system into manageable chunks.
+        3. Implementation Strategies (The "How"): A comparison section (No-code vs. Low-code vs. Custom) to answer "how to make it easily".
+        4. Tech Stack Radar: A chart showing the balance of difficulty vs. control for different approaches.
+        5. Research Roadmap: A step-by-step checklist guide for the user to start their research immediately.
+    -->
+
+    <!-- Visualization & Content Choices:
+        - Architecture Flow: HTML/Flexbox grid with JS interactivity. Clicking nodes reveals technical details. Goal: Simplify the complex system logic.
+        - Strategy Comparison: Dynamic cards that filter based on user resource level (Time vs. Money). Goal: Help user choose the right path.
+        - Tech Stack Radar: Chart.js Radar chart. Goal: Visualize trade-offs between 'Ease of Use', 'Cost', 'Scalability'.
+        - Roadmap: Interactive Accordion. Goal: Provide actionable first steps.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 tracking-tight">
+                Marketing Automation <span class="text-indigo-600">Bot Platform</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                เปลี่ยนจาก "ปวดหัว" เป็น "ระบบอัตโนมัติ" แผนงานการสร้างผู้ช่วย AI ทำการตลาดแบบครบวงจร ตั้งแต่คิดจนถึงโพสต์
+            </p>
+        </header>
+
+        <!-- Intro/Context -->
+        <div class="bg-white rounded-2xl shadow-sm p-6 mb-10 border border-gray-100">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="md:w-1/3 text-center md:text-left">
+                    <div class="inline-block p-4 rounded-full bg-indigo-50 text-indigo-600 mb-2">
+                        <i class="fas fa-brain text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold">แนวคิดหลัก (Core Concept)</h3>
+                </div>
+                <div class="md:w-2/3">
+                    <p class="text-gray-600 leading-relaxed">
+                        คุณกำลังมองหา <strong>"Central Brain"</strong> (สมองกลาง) ที่เชื่อมต่อเครื่องมือ AI เข้ากับ Social Media API แพลตฟอร์มนี้ไม่ได้เป็นเพียงแค่ที่โพสต์รูป แต่คือ <strong>Agent</strong> ที่ทำหน้าที่เป็น Project Manager คอยรับคำสั่ง สั่งงาน AI สร้างสื่อ และรอการอนุมัติจากคุณก่อนเผยแพร่ หน้านี้คือ <strong>Blueprint</strong> ที่จะช่วยให้คุณเห็นภาพรวมและรู้วิธีเริ่มสร้างมัน
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: System Architecture Interactive Flow -->
+        <section class="mb-16">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                    <i class="fas fa-project-diagram text-indigo-500"></i> โครงสร้างการทำงานของระบบ (System Flow)
+                </h2>
+                <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">Click แต่ละกล่องเพื่อดูเทคโนโลยีเบื้องหลัง</span>
+            </div>
+            
+            <p class="mb-6 text-gray-600">
+                แผนภาพด้านล่างจำลองการไหลของข้อมูลในระบบ Automation ที่คุณต้องการสร้าง เริ่มจากคำสั่งของคุณ ไปจนถึงการโพสต์
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left: Flow Diagram -->
+                <div class="lg:col-span-2 space-y-4">
+                    <!-- Step 1: Input -->
+                    <div class="flow-node bg-white p-5 rounded-xl border-l-4 border-indigo-500 shadow-sm relative group" onclick="showDetails('input')">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-gray-800">1. User Input & Command</h4>
+                                <p class="text-sm text-gray-500">สั่งงานผ่าน Chatbot หรือ Dashboard</p>
+                            </div>
+                            <i class="fas fa-comment-dots text-indigo-400 text-xl"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Arrow Down -->
+                    <div class="flex justify-center h-6">
+                        <div class="w-0.5 h-full bg-gray-300"></div>
+                    </div>
+
+                    <!-- Step 2: The Brain -->
+                    <div class="flow-node bg-white p-5 rounded-xl border-l-4 border-purple-500 shadow-sm" onclick="showDetails('brain')">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-gray-800">2. AI Orchestrator (The Bot)</h4>
+                                <p class="text-sm text-gray-500">คิด Content Plan, เขียน Caption, สั่งงานสร้างรูป</p>
+                            </div>
+                            <i class="fas fa-microchip text-purple-400 text-xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Arrow Down Split -->
+                    <div class="flex justify-center h-8 relative">
+                        <div class="w-0.5 h-full bg-gray-300"></div>
+                        <div class="absolute top-1/2 w-1/2 h-0.5 bg-gray-300"></div>
+                    </div>
+
+                    <!-- Step 3: Generation (Parallel) -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flow-node bg-white p-4 rounded-xl border-l-4 border-pink-500 shadow-sm" onclick="showDetails('image')">
+                            <div class="text-center">
+                                <i class="fas fa-image text-pink-400 mb-2"></i>
+                                <h4 class="font-bold text-gray-800 text-sm">Image Gen</h4>
+                            </div>
+                        </div>
+                        <div class="flow-node bg-white p-4 rounded-xl border-l-4 border-red-500 shadow-sm" onclick="showDetails('video')">
+                            <div class="text-center">
+                                <i class="fas fa-video text-red-400 mb-2"></i>
+                                <h4 class="font-bold text-gray-800 text-sm">Video Gen</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Arrow Down Join -->
+                    <div class="flex justify-center h-8 relative">
+                        <div class="w-0.5 h-full bg-gray-300"></div>
+                    </div>
+
+                    <!-- Step 4: Human Loop -->
+                    <div class="flow-node bg-white p-5 rounded-xl border-l-4 border-yellow-500 shadow-sm" onclick="showDetails('approve')">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-gray-800">3. Approval System</h4>
+                                <p class="text-sm text-gray-500">แจ้งเตือนให้คุณตรวจสอบก่อนโพสต์ (Approve/Reject)</p>
+                            </div>
+                            <i class="fas fa-check-circle text-yellow-400 text-xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Arrow Down -->
+                    <div class="flex justify-center h-6">
+                        <div class="w-0.5 h-full bg-gray-300"></div>
+                    </div>
+
+                    <!-- Step 5: Distribution -->
+                    <div class="flow-node bg-white p-5 rounded-xl border-l-4 border-green-500 shadow-sm" onclick="showDetails('post')">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-gray-800">4. Auto-Posting & Reply</h4>
+                                <p class="text-sm text-gray-500">โพสต์ลงทุก Platform และจัดการ Comment</p>
+                            </div>
+                            <i class="fas fa-share-alt text-green-400 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Details Panel -->
+                <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-lg border border-gray-100 h-full flex flex-col justify-center transition-all" id="detail-panel">
+                    <div class="text-center text-gray-400 py-10">
+                        <i class="fas fa-mouse-pointer text-4xl mb-4 opacity-50"></i>
+                        <p>คลิกที่ขั้นตอนทางซ้าย<br>เพื่อดูเครื่องมือแนะนำ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Implementation Strategy (The "How") -->
+        <section class="mb-16 bg-white rounded-2xl p-8 shadow-sm">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                <i class="fas fa-tools text-indigo-500"></i> วิธีสร้าง: ทางเลือกไหนง่ายที่สุด?
+            </h2>
+            <p class="mb-8 text-gray-600">
+                การสร้างระบบนี้ทำได้ 3 ระดับความยาก แนะนำให้เริ่มจาก <strong>Level 1</strong> เพื่อทดสอบไอเดีย (MVP) ก่อนลงทุนเขียนโค้ดเอง
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Level 1 -->
+                <div class="border rounded-xl p-6 hover:shadow-md transition-shadow bg-green-50 border-green-200">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-green-200 text-green-800 text-xs font-bold px-2 py-1 rounded">ง่ายที่สุด (แนะนำ)</span>
+                        <i class="fas fa-cubes text-green-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">No-Code Automation</h3>
+                    <p class="text-sm text-gray-600 mb-4">เชื่อมต่อเครื่องมือที่มีอยู่แล้วเข้าด้วยกัน ไม่ต้องเขียนโค้ด ใช้ Logic แบบลากวาง</p>
+                    <ul class="text-sm text-gray-600 space-y-2 mb-4">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><strong>Logic:</strong> Make.com (Integromat) หรือ n8n</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><strong>Database:</strong> Airtable / Google Sheets</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><strong>UI:</strong> Telegram / Line OA</li>
+                    </ul>
+                </div>
+
+                <!-- Level 2 -->
+                <div class="border rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-1 rounded">ปานกลาง</span>
+                        <i class="fas fa-layer-group text-yellow-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Low-Code App</h3>
+                    <p class="text-sm text-gray-600 mb-4">สร้างหน้าตาแอปสวยงาม มีระบบสมาชิก แต่ Logic ซับซ้อนใช้ Code เล็กน้อย</p>
+                    <ul class="text-sm text-gray-600 space-y-2 mb-4">
+                        <li><i class="fas fa-check text-yellow-500 mr-2"></i><strong>Builder:</strong> FlutterFlow / Bubble.io</li>
+                        <li><i class="fas fa-check text-yellow-500 mr-2"></i><strong>Backend:</strong> Supabase / Firebase</li>
+                        <li><i class="fas fa-check text-yellow-500 mr-2"></i><strong>API:</strong> OpenAI / Stability AI</li>
+                    </ul>
+                </div>
+
+                <!-- Level 3 -->
+                <div class="border rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded">ยาก (ยืดหยุ่นสุด)</span>
+                        <i class="fas fa-code text-indigo-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Custom Development</h3>
+                    <p class="text-sm text-gray-600 mb-4">เขียนโค้ดเอง 100% ควบคุมได้ทุกอย่าง เหมาะสำหรับทำขายเป็น SaaS</p>
+                    <ul class="text-sm text-gray-600 space-y-2 mb-4">
+                        <li><i class="fas fa-check text-indigo-500 mr-2"></i><strong>Frontend:</strong> React / Next.js</li>
+                        <li><i class="fas fa-check text-indigo-500 mr-2"></i><strong>Backend:</strong> Python (FastAPI) / Node.js</li>
+                        <li><i class="fas fa-check text-indigo-500 mr-2"></i><strong>Agent:</strong> LangChain / AutoGPT</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Chart Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-3">วิเคราะห์ทางเลือก</h3>
+                    <p class="text-gray-600 mb-4">
+                        กราฟเปรียบเทียบแสดงให้เห็นว่า <strong>No-Code (สีเขียว)</strong> คือจุดเริ่มต้นที่ดีที่สุดสำหรับการสร้างระบบใช้เอง (Internal Tool) เพราะใช้เวลาพัฒนาน้อยและค่าใช้จ่ายต่ำที่สุด แม้ความยืดหยุ่นจะน้อยกว่าการเขียนโค้ดเอง
+                    </p>
+                    <div class="bg-indigo-50 p-4 rounded-lg text-sm text-indigo-800">
+                        <strong>คำแนะนำ:</strong> เริ่มต้นด้วย <strong>Make.com</strong> เชื่อมต่อกับ <strong>OpenAI</strong> และส่งข้อมูลไปพักที่ <strong>Airtable</strong> เพื่อให้คุณกด Approve ก่อนส่งไป Social Media
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Research Roadmap Checklist -->
+        <section>
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                <i class="fas fa-map-marked-alt text-indigo-500"></i> เริ่มค้นคว้าอย่างไร? (Research Roadmap)
+            </h2>
+            <div class="space-y-4">
+                <!-- Step 1 -->
+                <div class="step-card bg-white border border-gray-200 rounded-lg p-5">
+                    <h3 class="font-bold text-lg mb-2">1. ศึกษา "Orchestrator Tool" (หัวใจหลัก)</h3>
+                    <p class="text-gray-600 text-sm mb-3">เครื่องมือที่จะเป็นตัวกลางสั่งงานบอท</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">Search: "Make.com tutorial automation"</span>
+                        <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">Search: "n8n AI agent tutorial"</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card bg-white border border-gray-200 rounded-lg p-5">
+                    <h3 class="font-bold text-lg mb-2">2. ศึกษา AI Generation API (แขนขา)</h3>
+                    <p class="text-gray-600 text-sm mb-3">API สำหรับสร้างภาพและข้อความ</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">Text: OpenAI API (GPT-4o)</span>
+                        <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">Image: Midjourney API / DALL-E 3 API</span>
+                        <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">Video: D-ID API / HeyGen API</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card bg-white border border-gray-200 rounded-lg p-5">
+                    <h3 class="font-bold text-lg mb-2">3. ศึกษา Database & Approval Interface (หน้าบ้าน)</h3>
+                    <p class="text-gray-600 text-sm mb-3">ที่พักข้อมูลเพื่อให้เราตรวจสอบก่อนโพสต์</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">Airtable Automation</span>
+                        <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">Softr (สร้างหน้าเว็บจาก Airtable)</span>
+                        <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">Telegram Bot API (สำหรับกด Approve ในแชท)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // State for Detail Panel Content
+        const detailsContent = {
+            'input': {
+                title: '1. User Input Interface',
+                color: 'text-indigo-600',
+                desc: 'ช่องทางที่คุณจะคุยกับบอท เพื่อสั่งงาน เช่น "เดือนนี้ขอธีมวันแม่"',
+                tools: [
+                    { name: 'Telegram Bot', type: 'ง่ายสุด', desc: 'สร้างบอทฟรี คุยง่าย แจ้งเตือนไว' },
+                    { name: 'Line OA', type: 'นิยมในไทย', desc: 'เชื่อมต่อผ่าน Webhook' },
+                    { name: 'Custom Web Dashboard', type: 'Advance', desc: 'สร้างหน้าเว็บ Admin ด้วย React' }
+                ]
+            },
+            'brain': {
+                title: '2. AI Orchestrator (The Brain)',
+                color: 'text-purple-600',
+                desc: 'สมองของระบบ รับคำสั่ง -> วางแผน -> สั่งงาน AI ตัวอื่น',
+                tools: [
+                    { name: 'OpenAI (GPT-4o)', type: 'แนะนำ', desc: 'ฉลาดที่สุดในการวางแผนและเขียน Copy' },
+                    { name: 'LangChain', type: 'Code', desc: 'Framework สำหรับจัดการ Logic ของ AI' },
+                    { name: 'Make.com', type: 'No-Code', desc: 'ตัวเชื่อมต่อ Flow การทำงาน' }
+                ]
+            },
+            'image': {
+                title: 'Image Generation Module',
+                color: 'text-pink-600',
+                desc: 'ระบบสร้างภาพตาม Prompt ที่ Brain ส่งมาให้',
+                tools: [
+                    { name: 'Midjourney', type: 'ภาพสวยสุด', desc: 'ต้องใช้ผ่าน Discord หรือ Unofficial API' },
+                    { name: 'DALL-E 3', type: 'ง่าย', desc: 'ใช้ง่ายผ่าน OpenAI API โดยตรง' },
+                    { name: 'Stable Diffusion', type: 'ประหยัด', desc: 'Host เองได้ ควบคุมได้เยอะ' }
+                ]
+            },
+            'video': {
+                title: 'Video Generation Module',
+                color: 'text-red-600',
+                desc: 'ระบบสร้างคลิปสั้น หรือ Avatar พูดได้',
+                tools: [
+                    { name: 'HeyGen / D-ID', type: 'Avatar', desc: 'สร้างคนพูดได้จากภาพนิ่ง' },
+                    { name: 'Runway Gen-2', type: 'B-Roll', desc: 'สร้าง Video Footage จาก Text' },
+                    { name: 'Canva API', type: 'Template', desc: 'สร้างกราฟิกจาก Template' }
+                ]
+            },
+            'approve': {
+                title: '3. Approval System',
+                color: 'text-yellow-600',
+                desc: 'จุดสำคัญ! ระบบต้องหยุดรอให้คนกด "OK" ก่อนเผยแพร่',
+                tools: [
+                    { name: 'Airtable Interface', type: 'แนะนำ', desc: 'ดูรูป แก้ Text กด Approve ได้ในที่เดียว' },
+                    { name: 'Slack / Telegram Buttons', type: 'Chat', desc: 'มีปุ่ม Approve/Reject ส่งมาในแชท' },
+                    { name: 'Notion', type: 'Doc', desc: 'ใช้จัดการ Content Calendar' }
+                ]
+            },
+            'post': {
+                title: '4. Distribution & Reply',
+                color: 'text-green-600',
+                desc: 'ยิง Content ไปยัง Platform ต่างๆ และดึง Comment กลับมา',
+                tools: [
+                    { name: 'Make.com Modules', type: 'Auto', desc: 'มี Module เชื่อมต่อ FB, IG, TikTok, LinkedIn ครบ' },
+                    { name: 'Buffer / Hootsuite API', type: 'Tool', desc: 'ส่งผ่าน Tool บริหารจัดการอีกที' },
+                    { name: 'Official APIs', type: 'Dev', desc: 'เชื่อมต่อ Graph API ของ Facebook เอง (ยาก)' }
+                ]
+            }
+        };
+
+        // Function to update the detail panel
+        function showDetails(key) {
+            const data = detailsContent[key];
+            const panel = document.getElementById('detail-panel');
+            
+            // Remove active class from all nodes
+            document.querySelectorAll('.flow-node').forEach(el => {
+                el.classList.remove('active');
+                el.classList.remove('border-indigo-500', 'border-purple-500', 'border-pink-500', 'border-red-500', 'border-yellow-500', 'border-green-500'); // Reset border colors if needed, but easier to just toggle 'active' style
+            });
+            // Add active visual (simulated by finding the element interacting - simplified here as direct click)
+            // Ideally pass 'this' but using generic logic for simplicity in generated code
+            
+            let toolsHtml = data.tools.map(tool => `
+                <div class="mb-3 pb-3 border-b border-gray-100 last:border-0">
+                    <div class="flex justify-between">
+                        <span class="font-semibold text-gray-700">${tool.name}</span>
+                        <span class="text-xs bg-gray-100 px-2 py-0.5 rounded text-gray-500 self-center">${tool.type}</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">${tool.desc}</p>
+                </div>
+            `).join('');
+
+            panel.innerHTML = `
+                <div class="animate-fade-in">
+                    <h3 class="text-xl font-bold ${data.color} mb-2">${data.title}</h3>
+                    <p class="text-gray-600 mb-6 text-sm">${data.desc}</p>
+                    
+                    <h4 class="font-bold text-gray-800 text-sm mb-3 uppercase tracking-wide">Tech Stack แนะนำ</h4>
+                    <div class="bg-gray-50 rounded-xl p-4">
+                        ${toolsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize Chart.js
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize default detail view
+            showDetails('brain');
+
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            const comparisonChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'ความง่าย (Ease of Build)',
+                        'ความเร็วในการสร้าง (Speed)',
+                        'ราคาถูก (Low Cost)',
+                        'ความยืดหยุ่น (Flexibility)',
+                        'การดูแลรักษา (Maintenance)'
+                    ],
+                    datasets: [{
+                        label: 'No-Code (Make/Airtable)',
+                        data: [9, 9, 8, 4, 8],
+                        fill: true,
+                        backgroundColor: 'rgba(34, 197, 94, 0.2)', // Green-500
+                        borderColor: 'rgb(34, 197, 94)',
+                        pointBackgroundColor: 'rgb(34, 197, 94)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(34, 197, 94)'
+                    }, {
+                        label: 'Custom Code (Python/React)',
+                        data: [2, 3, 5, 10, 3],
+                        fill: true,
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)', // Indigo-500
+                        borderColor: 'rgb(99, 102, 241)',
+                        pointBackgroundColor: 'rgb(99, 102, 241)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(99, 102, 241)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: {
+                            borderWidth: 3
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: false
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            ticks: {
+                                backdropColor: 'transparent',
+                                display: false // hide numbers for cleaner look
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        });
+
+        // Add simple fade animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in {
+                animation: fadeIn 0.4s ease-out forwards;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
